@@ -1,0 +1,277 @@
+/* Motion layer. Everything here is skipped when the html element
+   does not have .motion, which the head script withholds for
+   prefers-reduced-motion. */
+
+html.motion .seg-thumb,
+html.motion .seal,
+html.motion .filters button,
+html.motion .links a,
+html.motion .idx,
+html.motion .nav a,
+html.motion .graph-label,
+html.motion #graph-pause {
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1.18, 0.36, 1),
+    color 0.28s ease,
+    background-color 0.28s ease,
+    background-size 0.35s ease,
+    border-color 0.28s ease,
+    box-shadow 0.32s ease;
+}
+
+html.motion .seg,
+html.motion .theme-toggle {
+  transition: transform 0.22s cubic-bezier(0.22, 1.18, 0.36, 1), color 0.3s ease, background-color 0.3s ease, border-color 0.28s ease;
+}
+
+html.motion .char {
+  display: inline-block;
+  animation: char-in 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 28ms);
+}
+
+@keyframes char-in {
+  from { transform: translateY(0.55em); }
+  to { transform: none; }
+}
+
+html.motion .scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  html.motion .scroll-progress {
+    animation: scroll-grow linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes scroll-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+html.motion .will-rise {
+  opacity: 0;
+  translate: 0 1.15rem;
+}
+
+html.motion .will-rise.is-in {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    translate 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--stagger, 0) * 55ms);
+}
+
+html.motion .agent-graph {
+  -webkit-mask-image: radial-gradient(115% 92% at 76% 42%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(115% 92% at 76% 42%, #000 0%, transparent 72%);
+}
+
+@supports (animation-timeline: scroll()) {
+  html.motion .agent-graph {
+    animation: graph-drift linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 50vh;
+  }
+}
+
+@keyframes graph-drift {
+  to { transform: translateY(-2.25rem); }
+}
+
+html.motion .group.is-entering .project {
+  animation: card-spring-in 0.56s cubic-bezier(0.22, 1.18, 0.36, 1) both;
+  animation-delay: calc(var(--card-i, 0) * 50ms);
+}
+
+@keyframes card-spring-in {
+  from {
+    opacity: 0;
+    translate: 0 0.85rem;
+    scale: 0.985;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+html.motion article.project:target,
+html.motion .more-item:target {
+  animation: target-glow 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes target-glow {
+  0%, 18% {
+    box-shadow:
+      inset 0 1px 0 var(--card-highlight),
+      inset 0 0 28px -4px var(--card-inner-glow),
+      0 0 0 2px var(--accent),
+      0 0 38px -4px var(--glow);
+  }
+  100% {
+    box-shadow:
+      inset 0 1px 0 var(--card-highlight),
+      inset 0 18px 34px -18px var(--card-inner-glow),
+      var(--shadow),
+      0 0 32px -10px var(--card-outer-glow);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.motion .brand:hover .seal,
+  html.motion .brand:focus-visible .seal {
+    transform: rotate(-8deg) scale(1.06);
+  }
+
+  html.motion .now,
+  html.motion .project {
+    transition:
+      transform 0.55s cubic-bezier(0.22, 1.18, 0.36, 1),
+      border-color 0.3s ease,
+      box-shadow 0.35s ease;
+  }
+
+  html.motion .now.is-tilting,
+  html.motion .project.is-tilting {
+    will-change: transform;
+    transition:
+      transform 0.14s ease-out,
+      border-color 0.25s ease,
+      box-shadow 0.28s ease;
+    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+
+  html.motion .now:hover,
+  html.motion .project:hover {
+    border-color: color-mix(in srgb, var(--accent) 62%, var(--card-border));
+    border-top-color: var(--card-gleam);
+    box-shadow:
+      inset 0 1px 0 var(--card-gleam),
+      inset 0 20px 38px -18px var(--card-inner-glow),
+      var(--shadow),
+      0 0 40px -8px var(--card-outer-glow);
+  }
+
+  html.motion .project:hover .idx {
+    color: var(--ink);
+  }
+
+  html.motion .graph-label:hover,
+  html.motion .graph-label:focus-visible,
+  html.motion #graph-pause:hover,
+  html.motion #graph-pause:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow:
+      inset 0 1px 0 var(--card-gleam),
+      0 10px 24px -10px var(--glow);
+  }
+
+  html.motion .graph-label:active,
+  html.motion #graph-pause:active,
+  html.motion .filters button:active,
+  html.motion .theme-toggle:active {
+    transform: translateY(0) scale(0.97);
+  }
+
+  html.motion .links a {
+    border-bottom-color: transparent;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 1px;
+  }
+
+  html.motion .links a:hover,
+  html.motion .links a:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.15rem;
+}
+
+.filters button {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  min-height: 44px;
+  padding: 0 0.95rem;
+  border: 1px solid var(--card-border);
+  border-top-color: var(--card-rim-top);
+  border-radius: 0.5rem;
+  background: linear-gradient(165deg, var(--card-top), var(--card-mid));
+  box-shadow: inset 0 1px 0 var(--card-highlight);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.filters button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+  box-shadow: 0 8px 20px -10px var(--glow);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.motion .filters button:hover {
+    transform: translateY(-2px);
+    color: var(--ink);
+  }
+  html.motion .filters button[aria-pressed="true"]:hover {
+    color: var(--bg);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  html.motion .section h2::after {
+    content: "";
+    display: block;
+    width: 3.25rem;
+    height: 2px;
+    margin-top: 0.45rem;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    animation: rule-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+
+@keyframes rule-in {
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.45s;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@media (max-width: 700px) {
+  html.motion .agent-graph {
+    -webkit-mask-image: radial-gradient(64% 48% at 86% 26%, #000 0%, transparent 74%);
+    mask-image: radial-gradient(64% 48% at 86% 26%, #000 0%, transparent 74%);
+  }
+}

@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shaojie Chen · MSc Artificial Intelligence</title>
+  <meta id="meta-desc" name="description" content="Shaojie Chen, MSc Artificial Intelligence at the University of Bristol. Public work on large language models, multi-agent systems, and the tools around them.">
+  <meta property="og:title" content="Shaojie Chen · MSc Artificial Intelligence">
+  <meta id="og-desc" property="og:description" content="Shaojie Chen, MSc Artificial Intelligence at the University of Bristol. Public work on large language models, multi-agent systems, and the tools around them.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  
+  <meta name="theme-color" content="#e7eef6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1f3a" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motion.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var params;
+      try { params = new URLSearchParams(location.search); } catch (e) { params = new URLSearchParams(); }
+      var lang = params.get("lang");
+      var theme = params.get("theme");
+      if (lang) lang = lang.toLowerCase();
+      if (theme) theme = theme.toLowerCase();
+      try {
+        if (lang !== "zh" && lang !== "en") lang = localStorage.getItem("lang");
+        if (theme !== "light" && theme !== "dark") theme = localStorage.getItem("theme");
+      } catch (e) {}
+      d.lang = lang === "zh" ? "zh-Hans" : "en";
+      if (theme !== "light" && theme !== "dark") theme = "dark";
+      d.setAttribute("data-theme", theme);
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("motion");
+    })();
+  </script>
+</head>
+<body>
+  <div class="scene-backdrop" aria-hidden="true">
+    <svg class="sky-painting" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <defs>
+        <filter id="sky-wash" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+          <feGaussianBlur stdDeviation="28"/>
+        </filter>
+        <filter id="sky-brush" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+          <feGaussianBlur stdDeviation="6.5"/>
+        </filter>
+        <filter id="snow-glow" x="-80%" y="-80%" width="260%" height="260%" color-interpolation-filters="sRGB">
+          <feGaussianBlur stdDeviation="1.8"/>
+        </filter>
+        <radialGradient id="sky-moon-glow" cx="76%" cy="28%" r="44%">
+          <stop offset="0%" stop-color="var(--moon-bloom)"/>
+          <stop offset="48%" stop-color="var(--moon-bloom-mid)"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+        <radialGradient id="sky-lantern-glow" cx="84%" cy="94%" r="48%">
+          <stop offset="0%" stop-color="var(--horizon-bloom)"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#sky-moon-glow)"/>
+      <rect width="1440" height="900" fill="url(#sky-lantern-glow)"/>
+      <g fill="none" stroke-linecap="round" filter="url(#sky-wash)">
+        <path d="M-120 110 C220 20, 560 155, 980 65 C1240 12, 1380 86, 1560 40" stroke="var(--brush-1)" stroke-width="190"/>
+        <path d="M-100 310 C320 205, 680 335, 1100 225 C1320 170, 1440 245, 1580 215" stroke="var(--brush-2)" stroke-width="180"/>
+        <path d="M-80 515 C300 440, 740 545, 1180 435 C1360 392, 1480 462, 1580 438" stroke="var(--brush-3)" stroke-width="200"/>
+        <path d="M-100 760 C340 675, 760 770, 1220 680 C1400 645, 1490 715, 1580 695" stroke="var(--brush-4)" stroke-width="210"/>
+        <ellipse cx="1090" cy="240" rx="340" ry="135" transform="rotate(-8 1090 240)" fill="var(--brush-moon)" stroke="none"/>
+        <ellipse cx="320" cy="190" rx="280" ry="110" transform="rotate(-6 320 190)" fill="var(--brush-5)" stroke="none"/>
+      </g>
+      <g fill="none" stroke-linecap="round" filter="url(#sky-brush)">
+        <path d="M40 132 C290 88, 540 144, 820 96" stroke="var(--brush-streak-1)" stroke-width="34"/>
+        <path d="M620 184 C910 132, 1180 188, 1470 136" stroke="var(--brush-streak-2)" stroke-width="28"/>
+        <path d="M-40 286 C260 240, 560 296, 890 246" stroke="var(--brush-streak-2)" stroke-width="26"/>
+        <path d="M740 318 C990 264, 1220 310, 1480 262" stroke="var(--brush-streak-3)" stroke-width="22"/>
+        <path d="M120 432 C420 386, 720 436, 1060 390" stroke="var(--brush-streak-1)" stroke-width="24"/>
+        <path d="M880 510 C1120 468, 1300 502, 1500 472" stroke="var(--brush-streak-2)" stroke-width="20"/>
+        <path d="M40 606 C380 562, 740 612, 1140 566" stroke="var(--brush-streak-1)" stroke-width="26"/>
+        <path d="M460 726 C810 684, 1140 732, 1490 686" stroke="var(--brush-streak-2)" stroke-width="24"/>
+        <path d="M220 82 C370 58, 520 96, 680 68" stroke="var(--brush-streak-3)" stroke-width="10"/>
+        <path d="M860 222 C1020 192, 1180 226, 1340 196" stroke="var(--brush-streak-3)" stroke-width="11"/>
+        <path d="M520 368 C690 344, 860 374, 1030 348" stroke="var(--brush-streak-3)" stroke-width="9"/>
+        <path d="M180 520 C340 496, 510 528, 690 502" stroke="var(--brush-streak-3)" stroke-width="10"/>
+      </g>
+      <g class="static-snow">
+        <circle cx="15.0" cy="20.0" r="2.0" fill="var(--snow)" opacity="0.58" filter="url(#snow-glow)"/>
+        <circle cx="183.5" cy="290.7" r="1.09" fill="var(--snow-dim)" opacity="0.5"/>
+        <circle cx="352.0" cy="561.4" r="1.28" fill="var(--snow-dim)" opacity="0.58"/>
+        <circle cx="520.5" cy="832.1" r="3.05" fill="var(--snow)" opacity="0.79" filter="url(#snow-glow)"/>
+        <circle cx="689.0" cy="242.8" r="1.66" fill="var(--snow-dim)" opacity="0.74"/>
+        <circle cx="857.5" cy="278.5" r="0.9" fill="var(--snow-dim)" opacity="0.82"/>
+        <circle cx="1026.0" cy="549.3" r="2.7" fill="var(--snow)" opacity="0.65" filter="url(#snow-glow)"/>
+        <circle cx="977.6" cy="820.0" r="1.28" fill="var(--snow-dim)" opacity="0.5"/>
+        <circle cx="1146.1" cy="230.7" r="1.47" fill="var(--snow-dim)" opacity="0.58"/>
+        <circle cx="1314.6" cy="501.4" r="2.35" fill="var(--snow)" opacity="0.86" filter="url(#snow-glow)"/>
+        <circle cx="73.1" cy="537.1" r="0.9" fill="var(--snow-dim)" opacity="0.74"/>
+        <circle cx="241.6" cy="807.8" r="1.09" fill="var(--snow-dim)" opacity="0.82"/>
+        <circle cx="410.1" cy="218.5" r="2.0" fill="var(--snow)" opacity="0.72" filter="url(#snow-glow)"/>
+        <circle cx="578.6" cy="489.2" r="1.47" fill="var(--snow-dim)" opacity="0.5"/>
+        <circle cx="530.1" cy="759.9" r="1.66" fill="var(--snow-dim)" opacity="0.58"/>
+        <circle cx="698.6" cy="795.7" r="3.05" fill="var(--snow)" opacity="0.58" filter="url(#snow-glow)"/>
+        <circle cx="867.1" cy="206.4" r="1.09" fill="var(--snow-dim)" opacity="0.74"/>
+        <circle cx="1035.6" cy="477.1" r="1.28" fill="var(--snow-dim)" opacity="0.82"/>
+        <circle cx="1204.1" cy="747.8" r="2.7" fill="var(--snow)" opacity="0.79" filter="url(#snow-glow)"/>
+        <circle cx="1372.7" cy="158.5" r="1.66" fill="var(--snow-dim)" opacity="0.5"/>
+        <circle cx="131.2" cy="194.2" r="0.9" fill="var(--snow-dim)" opacity="0.58"/>
+        <circle cx="82.7" cy="464.9" r="2.35" fill="var(--snow)" opacity="0.65" filter="url(#snow-glow)"/>
+        <circle cx="251.2" cy="735.6" r="1.28" fill="var(--snow-dim)" opacity="0.74"/>
+        <circle cx="419.7" cy="146.3" r="1.47" fill="var(--snow-dim)" opacity="0.82"/>
+        <circle cx="588.2" cy="417.0" r="2.0" fill="var(--snow)" opacity="0.86" filter="url(#snow-glow)"/>
+        <circle cx="756.7" cy="452.8" r="0.9" fill="var(--snow-dim)" opacity="0.5"/>
+        <circle cx="925.2" cy="723.5" r="1.09" fill="var(--snow-dim)" opacity="0.58"/>
+        <circle cx="1093.7" cy="134.2" r="3.05" fill="var(--snow)" opacity="0.72" filter="url(#snow-glow)"/>
+        <circle cx="1045.2" cy="404.9" r="1.47" fill="var(--snow-dim)" opacity="0.74"/>
+        <circle cx="1213.7" cy="675.6" r="1.66" fill="var(--snow-dim)" opacity="0.82"/>
+        <circle cx="1382.2" cy="711.3" r="2.7" fill="var(--snow)" opacity="0.58" filter="url(#snow-glow)"/>
+        <circle cx="140.7" cy="122.0" r="1.09" fill="var(--snow-dim)" opacity="0.5"/>
+        <circle cx="309.3" cy="392.7" r="1.28" fill="var(--snow-dim)" opacity="0.58"/>
+        <circle cx="477.8" cy="663.4" r="2.35" fill="var(--snow)" opacity="0.79" filter="url(#snow-glow)"/>
+        <circle cx="646.3" cy="74.1" r="1.66" fill="var(--snow-dim)" opacity="0.74"/>
+        <circle cx="597.8" cy="109.9" r="0.9" fill="var(--snow-dim)" opacity="0.82"/>
+        <circle cx="766.3" cy="380.6" r="2.0" fill="var(--snow)" opacity="0.65" filter="url(#snow-glow)"/>
+        <circle cx="934.8" cy="651.3" r="1.28" fill="var(--snow-dim)" opacity="0.5"/>
+        <circle cx="1103.3" cy="62.0" r="1.47" fill="var(--snow-dim)" opacity="0.58"/>
+        <circle cx="1271.8" cy="332.7" r="3.05" fill="var(--snow)" opacity="0.86" filter="url(#snow-glow)"/>
+        <circle cx="30.3" cy="368.4" r="0.9" fill="var(--snow-dim)" opacity="0.74"/>
+        <circle cx="198.8" cy="639.1" r="1.09" fill="var(--snow-dim)" opacity="0.82"/>
+        <circle cx="150.3" cy="49.8" r="2.7" fill="var(--snow)" opacity="0.72" filter="url(#snow-glow)"/>
+        <circle cx="318.8" cy="320.5" r="1.47" fill="var(--snow-dim)" opacity="0.5"/>
+      </g>
+    </svg>
+    <canvas id="snow-canvas" class="snow-canvas" width="2" height="2"></canvas>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip" href="#content">
+    <span class="lang-en">Skip to content</span>
+    <span class="lang-zh">跳到正文</span>
+  </a>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="header-bar">
+        <a class="brand" href="#top">
+          <span class="seal" aria-hidden="true"><span>少</span><span>杰</span></span>
+          <span class="brand-name">
+            <strong>Shaojie Chen</strong>
+            <span lang="zh-Hans">陈少杰</span>
+          </span>
+        </a>
+        <div class="controls">
+          <span id="lang-label" class="visually-hidden">Language</span>
+          <div class="seg" role="group" aria-labelledby="lang-label">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-set-lang="zh" lang="zh-Hans" aria-pressed="false">中文</button>
+          </div>
+          <button type="button" class="theme-toggle" id="theme-toggle">
+            <span class="when-light"><span class="lang-en">Dark</span><span class="lang-zh">深色</span></span>
+            <span class="when-dark"><span class="lang-en">Light</span><span class="lang-zh">浅色</span></span>
+          </button>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Sections">
+        <a href="#about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a>
+        <a href="#work"><span class="lang-en">Work</span><span class="lang-zh">项目</span></a>
+        <a href="#more"><span class="lang-en">More</span><span class="lang-zh">更多</span></a>
+        <a href="#research"><span class="lang-en">Research</span><span class="lang-zh">研究方向</span></a>
+        <a href="#contact"><span class="lang-en">Contact</span><span class="lang-zh">联系</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <section class="hero" id="top">
+      <canvas id="agent-graph" class="agent-graph" width="2" height="2" aria-hidden="true"></canvas>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">
+            <span class="lang-en">MSc Artificial Intelligence · University of Bristol · 2026–27</span>
+            <span class="lang-zh">人工智能硕士 · 布里斯托大学 · 2026–27</span>
+          </p>
+          <h1>
+            <span class="name-zh" lang="zh-Hans">陈少杰</span>
+            <span class="name-en" lang="en">Shaojie Chen</span>
+          </h1>
+          <script>
+            (function () {
+              if (!document.documentElement.classList.contains("motion")) return;
+              document.querySelectorAll(".name-zh, .name-en").forEach(function (el) {
+                var text = el.textContent;
+                var hidden = document.createElement("span");
+                hidden.className = "visually-hidden";
+                hidden.textContent = text.trim();
+                el.replaceChildren(hidden);
+                el.classList.add("is-split");
+                Array.from(text).forEach(function (ch, i) {
+                  var s = document.createElement("span");
+                  s.className = "char";
+                  s.style.setProperty("--i", String(i));
+                  s.setAttribute("aria-hidden", "true");
+                  s.textContent = ch === " " ? "\u00a0" : ch;
+                  el.appendChild(s);
+                });
+              });
+            })();
+          </script>
+          <p class="lede">
+            <span class="lang-en">Large language models and multi-agent systems.</span>
+            <span class="lang-zh">大语言模型与多智能体系统。</span>
+          </p>
+        </div>
+        <div class="hero-aside">
+          <div class="graph-labels" id="graph-labels"></div>
+          <aside class="now">
+            <p class="kicker">
+              <span class="lang-en">Now</span>
+              <span class="lang-zh">目前</span>
+            </p>
+            <p>
+              <span class="lang-en">Looking for PhD positions with 2027/28 entry, and for 2027 graduate and early-career AI/ML roles in the UK and Europe.</span>
+              <span class="lang-zh">正在寻找 2027/28 年入学的博士项目，以及 2027 年英国及欧洲的应届生和初级 AI/ML 职位。</span>
+            </p>
+          </aside>
+        </div>
+      </div>
+      <div class="hero-snowground" aria-hidden="true">
+        <svg viewBox="0 0 1440 200" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <linearGradient id="snow-far-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--snow-far-top)"/>
+              <stop offset="52%" stop-color="var(--snow-far-mid)"/>
+              <stop offset="92%" stop-color="var(--snow-fade)"/>
+              <stop offset="100%" stop-color="var(--snow-fade)"/>
+            </linearGradient>
+            <linearGradient id="snow-mid-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--snow-mid-top)"/>
+              <stop offset="48%" stop-color="var(--snow-mid-mid)"/>
+              <stop offset="92%" stop-color="var(--snow-fade)"/>
+              <stop offset="100%" stop-color="var(--snow-fade)"/>
+            </linearGradient>
+            <linearGradient id="snow-near-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--snow-near-top)"/>
+              <stop offset="34%" stop-color="var(--snow-near-mid)"/>
+              <stop offset="72%" stop-color="var(--snow-near-bot)"/>
+              <stop offset="92%" stop-color="var(--snow-fade)"/>
+              <stop offset="100%" stop-color="var(--snow-fade)"/>
+            </linearGradient>
+            <linearGradient id="snow-cap-cool" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="transparent"/>
+              <stop offset="28%" stop-color="var(--snow-crest)"/>
+              <stop offset="68%" stop-color="var(--snow-crest-warm)"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </linearGradient>
+            <linearGradient id="snow-cap-warm" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="transparent"/>
+              <stop offset="20%" stop-color="var(--snow-dab-warm)"/>
+              <stop offset="55%" stop-color="var(--snow-crest)"/>
+              <stop offset="88%" stop-color="var(--snow-dab-cool)"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </linearGradient>
+            <filter id="snow-soft" x="-2%" y="-20%" width="104%" height="140%" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation="2.2"/>
+            </filter>
+            <filter id="snow-dab-blur" x="-6%" y="-40%" width="112%" height="180%" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation="4"/>
+            </filter>
+          </defs>
+          <path d="M-20 96 C210 56, 450 116, 730 74 C980 38, 1220 104, 1460 66 L1460 200 L-20 200 Z" fill="url(#snow-far-grad)"/>
+          <path d="M-20 118 C240 82, 510 58, 820 108 C1050 144, 1250 74, 1460 98 L1460 200 L-20 200 Z" fill="url(#snow-mid-grad)"/>
+          <path d="M180 86 C360 68, 530 68, 700 94 C540 94, 340 96, 180 106 Z" fill="url(#snow-cap-cool)" opacity="0.65" filter="url(#snow-soft)"/>
+          <path d="M1060 98 C1200 76, 1340 84, 1450 98 C1340 102, 1190 108, 1060 114 Z" fill="url(#snow-cap-warm)" opacity="0.72" filter="url(#snow-soft)"/>
+          <path d="M-20 132 C190 102, 420 148, 710 116 C970 86, 1230 136, 1460 110 L1460 200 L-20 200 Z" fill="url(#snow-near-grad)"/>
+          <path d="M-10 132 C190 102, 420 148, 710 116 C970 86, 1230 136, 1460 110 L1460 124 C1230 148, 970 102, 710 130 C420 162, 190 118, -10 146 Z" fill="url(#snow-cap-warm)" opacity="0.82" filter="url(#snow-soft)"/>
+          <g fill="none" stroke-linecap="round" filter="url(#snow-dab-blur)">
+            <path d="M80 122 C160 112, 240 116, 320 128" stroke="var(--snow-dab-cool)" stroke-width="10"/>
+            <path d="M560 132 C680 118, 820 104, 960 108" stroke="var(--snow-dab-cool)" stroke-width="12"/>
+            <path d="M1040 118 C1140 122, 1240 128, 1340 118" stroke="var(--snow-dab-warm)" stroke-width="11"/>
+          </g>
+          <g fill="none" stroke="var(--snow-glint)" stroke-width="2" stroke-linecap="round" opacity="0.82">
+            <path d="M148 118 L158 117"/>
+            <path d="M656 124 L668 123"/>
+            <path d="M878 108 L892 107"/>
+            <path d="M1210 126 L1222 125"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="section wrap" id="about">
+      <h2>
+        <span class="lang-en">About</span>
+        <span class="lang-zh">关于</span>
+      </h2>
+      <div class="prose">
+        <p>
+          <span class="lang-en">Shaojie Chen is an MSc Artificial Intelligence student at the <a href="https://www.bristol.ac.uk/">University of Bristol</a> (2026–27). He is interested in large language models and multi-agent systems.</span>
+          <span class="lang-zh">陈少杰是<a href="https://www.bristol.ac.uk/">布里斯托大学</a>人工智能硕士学生（2026–27），关注大语言模型和多智能体系统。</span>
+        </p>
+        <p>
+          <span class="lang-en">Below is a selection of his public repositories on <a href="https://github.com/Shaojie66">GitHub</a>, each summarised from its README.</span>
+          <span class="lang-zh">以下项目选自 <a href="https://github.com/Shaojie66">GitHub</a> 上的公开仓库，简介根据各仓库的 README 整理。</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="work">
+      <h2>
+        <span class="lang-en">Selected work</span>
+        <span class="lang-zh">精选项目</span>
+      </h2>
+      <p class="section-lead">
+        <span class="lang-en">5 selected repositories, grouped by category.</span>
+        <span class="lang-zh">5 个精选仓库，按类别分组。</span>
+      </p>
+      <section class="group" data-category="AI/ML" aria-labelledby="group-ai-ml">
+  <h3 class="group-title" id="group-ai-ml">
+    <span class="lang-en">AI / ML</span><span class="lang-zh">人工智能</span>
+    <span class="count">3<span class="visually-hidden lang-en"> projects</span><span class="visually-hidden lang-zh"> 个</span></span>
+  </h3>
+  <article class="project" id="p-llm-alpha-eval">
+  <p class="idx">01</p>
+  <div class="project-main">
+    <header class="project-head">
+      <h4>llm-alpha-eval</h4>
+      <ul class="tech"><li>Python</li><li>pandas</li><li>NumPy</li><li>Matplotlib</li></ul>
+    </header>
+    <p class="summary"><span class="lang-en">A deterministic falsification benchmark for LLM-generated trading hypotheses. It tests 180 blinded strategies from 6 models on hourly BTCUSDT data with an AST sandbox, causality checks, block-hour permutation tests and multiple-testing (Benjamini-Hochberg) correction.</span><span class="lang-zh">一个用于检验 LLM 生成交易假设的确定性证伪基准。它在 BTCUSDT 小时线上测试 6 个模型生成的 180 个盲测策略，依次做 AST 沙箱、因果性检查、分块小时置换检验和多重检验（Benjamini-Hochberg）校正。</span></p><ul class="highlights lang-en"><li>Four-gate gauntlet: in-sample + plateau, IS permutation, walk-forward OOS, OOS permutation + BH FDR</li><li>Randomized prefix-invariance oracle (check_causal) catches look-ahead bugs static linters miss</li><li>Frozen corpus/ lets all 180 strategies and figures be reproduced offline without API keys</li><li>Result reported in the README: 0 of 180 strategies survived after Benjamini–Hochberg correction (q &lt; 0.01).</li></ul><ul class="highlights lang-zh"><li>四道关卡：样本内+参数平台、样本内置换、滚动样本外、样本外置换 + BH FDR</li><li>随机前缀不变性检查（check_causal）能发现静态检查漏掉的未来数据泄露</li><li>冻结的 corpus/ 可在无 API key 的情况下离线复现全部 180 个策略和图表</li><li>README 报告的结果：经 Benjamini–Hochberg 校正（q &lt; 0.01）后，180 个策略无一通过。</li></ul>
+    <p class="links"><a href="https://github.com/Shaojie66/llm-alpha-eval"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  </div>
+</article>
+<article class="project" id="p-robohome">
+  <p class="idx">02</p>
+  <div class="project-main">
+    <header class="project-head">
+      <h4>Robohome</h4>
+      <ul class="tech"><li>Python</li><li>MuJoCo</li><li>LLM planner (Ollama qwen3:8b / Claude)</li><li>Lidar &amp; tag reading in sim</li></ul>
+    </header>
+    <p class="summary"><span class="lang-en">Robohome is software for home robots built on the idea that you describe your home once in a spec file (layout, fixtures, standard containers, inventory, appliances). The robot then does chores as a sequence of skill calls planned from one sentence by an LLM or rules. It is software-only for now and runs on a mock backend or in MuJoCo simulation.</span><span class="lang-zh">Robohome 是一套家用机器人软件，思路是用一个规格文件一次性描述家里的布局、可操作设施、标准收纳盒、物品库存和家电。之后机器人把一句指令规划成一串技能调用，由 LLM 或规则完成。目前只有软件，在内存模拟后端或 MuJoCo 仿真中运行。</span></p><ul class="highlights lang-en"><li>Five household tasks plus grocery intake run end to end, checking the resulting home state</li><li>Scheduler checks safety rules and skill preconditions at every step and stops on any failure; 31 fault cases stop safely</li><li>MuJoCo scene generated from the spec, sized to the Unitree G1</li></ul><ul class="highlights lang-zh"><li>五项家务和买菜入库全流程跑通，并检查执行后的家庭状态</li><li>调度器每一步检查安全规则和技能前置条件，出错立即停止；31 种故障都能安全停止</li><li>MuJoCo 场景由规格文件生成，尺寸按 Unitree G1 设定</li></ul><p class="note note--quiet"><span class="lang-en">No real robot yet, and the appliances are simulated.</span><span class="lang-zh">还没有接入真机，家电是模拟的。</span></p>
+    <p class="links"><a href="https://github.com/Shaojie66/Robohome"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  </div>
+</article>
+<article class="project" id="p-classlens-public">
+  <p class="idx">03</p>
+  <div class="project-main">
+    <header class="project-head">
+      <h4>ClassLens-public</h4>
+      <ul class="tech"><li>Swift</li><li>SwiftUI</li><li>Qwen3-ASR</li><li>MLX</li><li>DeepSeek/Claude/OpenAI APIs</li><li>macOS</li></ul>
+    </header>
+    <p class="summary"><span class="lang-en">macOS lecture companion for English-taught classes: local live transcription with Qwen3-ASR on Apple silicon, Chinese subtitles, slide following and AI-suggested answers to questions the lecturer puts to the class.</span><span class="lang-zh">面向英文授课的 macOS 上课助手：在 Apple silicon 上本地实时转写，提供中文字幕、课件跟随和针对老师提问的 AI 回答。</span></p><ul class="highlights lang-en"><li>On-device English transcription (Qwen3-ASR) with sentence-by-sentence Chinese translation and a subtitle overlay</li><li>Detects questions addressed to the whole class and generates reference answers</li><li>Follows the current PDF/PPT slide from the transcript; exports transcript, recording and AI summary to Obsidian</li></ul><ul class="highlights lang-zh"><li>本地生成英文字幕，逐句翻译成中文，支持字幕浮窗</li><li>识别面向全班的提问并生成参考答案</li><li>根据转写跟随当前 PDF/PPT 课件页；可把转写、录音和 AI 总结导出到 Obsidian</li></ul><p class="note note--quiet"><span class="lang-en">Requires macOS 26 or later, and Apple silicon.</span><span class="lang-zh">需要 macOS 26 或更新版本，以及 Apple 芯片。</span></p>
+    <p class="links"><a href="https://github.com/Shaojie66/ClassLens-public"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  </div>
+</article>
+</section>
+<section class="group" data-category="Tools &amp; Automation" aria-labelledby="group-tools-automation">
+  <h3 class="group-title" id="group-tools-automation">
+    <span class="lang-en">Tools and automation</span><span class="lang-zh">工具与自动化</span>
+    <span class="count">2<span class="visually-hidden lang-en"> projects</span><span class="visually-hidden lang-zh"> 个</span></span>
+  </h3>
+  <article class="project" id="p-autograde">
+  <p class="idx">04</p>
+  <div class="project-main">
+    <header class="project-head">
+      <h4>AutoGrade</h4>
+      <ul class="tech"><li>Swift</li><li>SwiftUI</li><li>Metal</li><li>CoreML</li><li>AVFoundation</li><li>Python</li><li>AdaInt</li></ul>
+    </header>
+    <p class="summary"><span class="lang-en">Native macOS app that colour-grades video shot by shot: AdaInt generates a 3D LUT for each shot. You can preview it, adjust its strength, correct the cut points, and export the result as video and .cube files.</span><span class="lang-zh">原生 macOS 应用，按镜头自动给视频调色：AdaInt 为每个镜头生成一份 3D LUT，可预览、调强度、改切点，并导出视频和 .cube。</span></p><ul class="highlights lang-en"><li>Per-shot LUTs reduce flicker versus per-frame grading</li><li>Exports one 65³ .cube per shot for use in other software</li><li>Built with Swift, Metal, CoreML and AVFoundation; runs without Python or ffmpeg at runtime</li></ul><ul class="highlights lang-zh"><li>按镜头应用 LUT，减少逐帧调色带来的闪烁</li><li>每镜头导出一份 65³ .cube，可交给其他软件使用</li><li>基于 Swift、Metal、CoreML 和 AVFoundation，运行时不依赖 Python 或 ffmpeg</li></ul><p class="note note--quiet"><span class="lang-en">Source-available under PolyForm Noncommercial 1.0.0. The model weights are for research use only. Requires macOS 15 or later, and Apple silicon.</span><span class="lang-zh">源码以 PolyForm Noncommercial 1.0.0 公开。模型权重仅限研究使用。需要 macOS 15 或更新版本，以及 Apple 芯片。</span></p>
+    <p class="links"><a href="https://github.com/Shaojie66/AutoGrade"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  </div>
+</article>
+<article class="project" id="p-blender-tandem">
+  <p class="idx">05</p>
+  <div class="project-main">
+    <header class="project-head">
+      <h4>blender-tandem</h4>
+      <ul class="tech"><li>Python</li><li>Blender</li><li>Cycles</li><li>Metal</li><li>ssh</li><li>CLI</li></ul>
+    </header>
+    <p class="summary"><span class="lang-en">Renders a Blender animation on two Macs at once: the main Mac renders from the first frame forward and the second from the last frame backward until they meet.</span><span class="lang-zh">用两台 Mac 同时渲染一段 Blender 动画：主力 Mac 从第一帧往后渲染，第二台从最后一帧往前渲染，直到两边会合。</span></p><ul class="highlights lang-en"><li>Dynamic frame split using cursor files, with no need to know each Mac&#x27;s speed</li><li>Main Mac steps aside when another render starts on it; second Mac is started only when it helps and dropped if it disappears</li><li>Measured about 25% sooner than the fast Mac alone on an M4 Max + M3 Air setup (README, Nov 2026)</li></ul><ul class="highlights lang-zh"><li>通过游标文件动态分配帧，无需预先知道两台 Mac 的速度</li><li>主力 Mac 上有其他渲染任务时自动让出；第二台只在有帮助时启动，失联后会被放弃</li><li>据 README 记录，在 M4 Max + M3 Air 的组合上，两台一起渲染比只用较快的那台提前约 25% 完成（2026 年 11 月测量）</li></ul><p class="note note--quiet"><span class="lang-en">Two Macs only, and macOS only.</span><span class="lang-zh">只支持两台 Mac，且只支持 macOS。</span></p>
+    <p class="links"><a href="https://github.com/Shaojie66/blender-tandem"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  </div>
+</article>
+</section>
+    </section>
+
+    <section class="section wrap" id="more">
+      <h2>
+        <span class="lang-en">More projects</span>
+        <span class="lang-zh">更多项目</span>
+      </h2>
+      <p class="section-lead">
+        <span class="lang-en">19 more public repositories, briefly.</span>
+        <span class="lang-zh">另有 19 个公开仓库，简列如下。</span>
+      </p>
+      <section class="group" data-category="AI/ML" aria-labelledby="more-group-ai-ml">
+  <h3 class="group-title" id="more-group-ai-ml">
+    <span class="lang-en">AI / ML</span><span class="lang-zh">人工智能</span>
+    <span class="count">4<span class="visually-hidden lang-en"> projects</span><span class="visually-hidden lang-zh"> 个</span></span>
+  </h3>
+  <ul class="more-list"><li class="more-item" id="p-lit-review-coach">
+  <h4><a href="https://github.com/Shaojie66/lit-review-coach">lit-review-coach</a></h4>
+  <p class="summary"><span class="lang-en">A Claude Code skill for literature reviews: it builds a reading list from seed papers by backward and forward citation snowballing, then guides close reading around a research question. The AI guides, answers questions and reviews; the researcher writes the notes and the review.</span><span class="lang-zh">一个用于文献综述的 Claude Code skill：从种子论文出发，沿参考文献和被引文献前后滚雪球建立阅读清单，再围绕研究问题引导精读。AI 负责导读、答疑和审阅，笔记和综述由研究者自己写。</span></p>
+  <p class="links"><a href="https://github.com/Shaojie66/lit-review-coach"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  <p class="techline">Claude Code skill · Python · OpenAlex API · arXiv HTML · Semantic Scholar API</p>
+</li>
+<li class="more-item" id="p-murder-mystery-ai-workflow">
+  <h4><a href="https://github.com/Shaojie66/murder-mystery-ai-workflow">murder-mystery-ai-workflow</a></h4>
+  <p class="summary"><span class="lang-en">murder-wizard is an AI workflow for authors of murder-mystery games (剧本杀). It prototypes with 2 characters, expands to a 6-character game, and keeps &#x27;who knows what, and when&#x27; in a structured character × event information matrix that can be audited after edits. It ships a CLI and a local web workbench.</span><span class="lang-zh">murder-wizard 是面向剧本杀作者的 AI 创作工作流：先用 2 个角色做原型，再扩展成 6 角色游戏，并用结构化的「角色 × 事件」信息矩阵记录「谁在什么时候知道什么」，修改后可以审计。提供命令行工具和本地网页工作台。</span></p><p class="note note--quiet"><span class="lang-en">Alpha, for a local single user. Source-available under PolyForm Noncommercial 1.0.0, not an OSI open-source licence.</span><span class="lang-zh">Alpha 阶段，供本地单用户使用。源码以 PolyForm Noncommercial 1.0.0 公开，并非 OSI 开源协议。</span></p>
+  <p class="links"><a href="https://github.com/Shaojie66/murder-mystery-ai-workflow"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  <p class="techline">Python · CLI · FastAPI · TypeScript/Web frontend · Claude / OpenAI / MiniMax / Ollama adapters</p>
+</li>
+<li class="more-item" id="p-bilibili-rag">
+  <h4><a href="https://github.com/Shaojie66/bilibili-rag">bilibili-rag</a></h4>
+  <p class="summary"><span class="lang-en">BiliMind turns saved Bilibili favourites (talks, lectures, courses) into a searchable personal knowledge base with source-cited RAG chat.</span><span class="lang-zh">BiliMind 把 B 站收藏的访谈、演讲和课程变成可检索的个人知识库，支持带引用来源的 RAG 对话问答。</span></p><p class="note note--quiet"><span class="lang-en">Forked from via007/bilibili-rag, with front-end accessibility and performance fixes.</span><span class="lang-zh">fork 自 via007/bilibili-rag，并包含前端无障碍与性能修复。</span></p>
+  <p class="links"><a href="https://github.com/Shaojie66/bilibili-rag"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  <p class="techline">Python · FastAPI · LangChain · ChromaDB · DashScope (Qwen) · SQLite · Next.js · React · TypeScript · Tailwind CSS · ASR</p>
+</li>
+<li class="more-item" id="p-personal-color-diagnosis-skill">
+  <h4><a href="https://github.com/Shaojie66/personal-color-diagnosis-skill">personal-color-diagnosis-skill</a></h4>
+  <p class="summary"><span class="lang-en">A Codex skill that does personal colour diagnosis from a selfie or authorised portrait: it calibrates the photo, analyses four colour dimensions, assigns one of 12 Personal Color types, and generates two portrait-format Korean-style diagnosis posters.</span><span class="lang-zh">一个 Codex skill，根据自拍或已授权的肖像做个人色彩诊断：先校准照片，再做四个色彩维度的分析，判断 12 型 Personal Color 中的一类，并生成两张竖版韩式诊断海报。</span></p>
+  <p class="links"><a href="https://github.com/Shaojie66/personal-color-diagnosis-skill"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  <p class="techline">Codex skill · Markdown</p>
+</li></ul>
+</section>
+<section class="group" data-category="Notes &amp; Learning" aria-labelledby="more-group-notes-learning">
+  <h3 class="group-title" id="more-group-notes-learning">
+    <span class="lang-en">Notes and learning</span><span class="lang-zh">笔记与学习</span>
+    <span class="count">3<span class="visually-hidden lang-en"> projects</span><span class="visually-hidden lang-zh"> 个</span></span>
+  </h3>
+  <ul class="more-list"><li class="more-item" id="p-paper-reading-notes">
+  <h4><a href="https://github.com/Shaojie66/paper-reading-notes">paper-reading-notes</a></h4>
+  <p class="summary"><span class="lang-en">An archive of structured paper-reading notes written from an AI-learning perspective, one paper every two days. Each issue has a Markdown note (Problem → Method → Results → Limitations) and an HTML structure diagram. The README lists 34 papers, from deep-learning classics and Transformers to diffusion models, multi-agent path finding and AI ethics.</span><span class="lang-zh">从 AI 学习视角整理的结构化论文精读笔记归档，每两天一篇。每期包括一份 Markdown 笔记（问题 → 方法 → 效果 → 局限）和一张 HTML 论文结构示意图。README 列出 34 篇论文，涵盖深度学习经典、Transformer、扩散模型、多智能体寻路和 AI 伦理等。</span></p><p class="note note--quiet"><span class="lang-en">An AI-assisted archive. A scheduled Doubao task generates each note and pushes it to the repository. These are not hand-written notes.</span><span class="lang-zh">这是 AI 辅助的归档。豆包定时任务生成每一篇笔记并推送到仓库，不是手写笔记。</span></p>
+  <p class="links"><a href="https://github.com/Shaojie66/paper-reading-notes"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  <p class="techline">Markdown · HTML · AI agent skill · Scheduled task (Doubao)</p>
+</li>
+<li class="more-item" id="p-claude-code-course">
+  <h4><a href="https://github.com/Shaojie66/claude-code-course">claude-code-course</a></h4>
+  <p class="summary"><span class="lang-en">Interactive Chinese web course on how Claude Code works internally, based on analysis of its public source code.</span><span class="lang-zh">深入理解 Claude Code 内部原理的中文交互式网页课程，内容基于对其公开源码的分析。</span></p>
+  <p class="links"><a href="https://github.com/Shaojie66/claude-code-course"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a><a href="https://shaojie66.github.io/claude-code-course/"><span class="lang-en">Homepage</span><span class="lang-zh">主页</span></a></p>
+  <p class="techline">HTML · CSS · JavaScript · GitHub Pages</p>
+</li>
+<li class="more-item" id="p-ai-learning-notes">
+  <h4><a href="https://github.com/Shaojie66/AI-Learning-Notes">AI-Learning-Notes</a></h4>
+  <p class="summary"><span class="lang-en">Personal Chinese study notes on AI basics and statistics, with beginner-friendly explanations, self-written examples and R demos.</span><span class="lang-zh">个人 AI 与统计学习笔记：用中文讲解基础概念，配自编示例和 R 演示。</span></p>
+  <p class="links"><a href="https://github.com/Shaojie66/AI-Learning-Notes"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  <p class="techline">Markdown · R</p>
+</li></ul>
+</section>
+<section class="group" data-category="Web &amp; Apps" aria-labelledby="more-group-web-apps">
+  <h3 class="group-title" id="more-group-web-apps">
+    <span class="lang-en">Web and apps</span><span class="lang-zh">网页与应用</span>
+    <span class="count">5<span class="visually-hidden lang-en"> projects</span><span class="visually-hidden lang-zh"> 个</span></span>
+  </h3>
+  <ul class="more-list"><li class="more-item" id="p-gopro-map">
+  <h4><a href="https://github.com/Shaojie66/GoPro-Map">GoPro-Map</a></h4>
+  <p class="note note--caution"><span class="lang-en">The Supabase backend is currently offline, so login, sign-up, community posts and photo uploads are unavailable. The static pages still load. The features below describe the full design.</span><span class="lang-zh">Supabase 后端目前离线，登录、报名、社区发帖和照片上传暂不可用，静态页面仍可打开。以下介绍的是完整设计。</span></p><p class="summary"><span class="lang-en">GoPro 流浪计划 (the &quot;GoPro Travelling&quot; project) is a website for a project where one camera is passed between international students in the UK, one person for one week. It shows a map and page for each stop, plus sign-ups, holder posts and photo uploads, a community with comments, Google/email login and an admin backend, all on Supabase.</span><span class="lang-zh">「GoPro 流浪计划」网站：一台相机在英国留学生之间传递，一人一周。网站有地图和每一站的页面，还有报名、持有人发帖传图、可评论的社区、谷歌/邮箱登录和管理后台，后端用 Supabase。</span></p>
+  <p class="links"><a href="https://github.com/Shaojie66/GoPro-Map"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a><a href="https://gopro-liulang.vercel.app"><span class="lang-en">Homepage</span><span class="lang-zh">主页</span></a></p>
+  <p class="techline">HTML · JavaScript · CSS · Supabase · Supabase Edge Functions · GitHub Actions · Vercel · GitHub Pages</p>
+</li>
+<li class="more-item" id="p-tarot">
+  <h4><a href="https://github.com/Shaojie66/tarot">tarot</a></h4>
+  <p class="summary"><span class="lang-en">此刻三张牌 (Three Cards for This Moment), a local-first tarot self-reflection web app where users draw three cards and get rule-based readings without any API key, with optional AI readings via Anthropic or any OpenAI-compatible API. It is framed as reflection, not prediction, and keeps history in the browser.</span><span class="lang-zh">「此刻三张牌」：一个本地优先的塔罗自我反思网页应用。用户抽三张牌，无需 API key 即可获得基于规则的解读，也可选接入 Anthropic 或任意 OpenAI 兼容接口的 AI 解读。定位是反思工具而非预测，记录只保存在浏览器本地。</span></p><p class="note note--quiet"><span class="lang-en">No public demo. Polished local-reading text covers 12 of the 78 cards; other draws fall back to more generic templates.</span><span class="lang-zh">没有公开演示。打磨过的本地解读覆盖 78 张牌中的 12 张，其余组合会回退到较通用的模板。</span></p>
+  <p class="links"><a href="https://github.com/Shaojie66/tarot"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  <p class="techline">TypeScript · Next.js 16 · React 19 · Tailwind CSS 4 · PWA · IndexedDB · Zod · Vitest · Playwright · LLM APIs (Anthropic / OpenAI-compatible)</p>
+</li>
+<li class="more-item" id="p-hackertube-ios">
+  <h4><a href="https://github.com/Shaojie66/HackerTube-iOS">HackerTube-iOS</a></h4>
+  <p class="summary"><span class="lang-en">An unofficial iPhone client for the 6,454 technical and educational videos curated by HackerTube, showing Chinese and English subtitles together. No sign-in is needed, and likes, history and playlists stay on the device.</span><span class="lang-zh">一个非官方 iPhone 客户端，用来看 HackerTube 精选的 6,454 个技术和教育视频，并同时显示中英双语字幕。无需登录，点赞、历史和播放列表都只存在本机。</span></p><p class="note note--quiet"><span class="lang-en">Not on the App Store or TestFlight. As of the README note dated 2026-11-02, 89 of 6,454 videos had English subtitles and 6 had a creator Chinese track. The catalogue and subtitles belong to their original owners.</span><span class="lang-zh">没有上架 App Store 或 TestFlight。据 README 中 2026-11-02 的进度说明，6,454 个视频里有 89 个带英文字幕、6 个带作者上传的中文字幕。目录和字幕归原作者所有。</span></p>
+  <p class="links"><a href="https://github.com/Shaojie66/HackerTube-iOS"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  <p class="techline">Swift · SwiftUI · iOS Translation framework · Python · yt-dlp</p>
+</li>
+<li class="more-item" id="p-flick">
+  <h4><a href="https://github.com/Shaojie66/flick">flick</a></h4>
+  <p class="summary"><span class="lang-en">Flick v1 is a product prototype for an &#x27;anti-overthinking decision ritual&#x27;: a premium EDC fidget spinner with an AI layer. The repo holds a Vite + Vue landing page and a local Do / Delay / Skip decision ritual, plus a large set of product, brand and go-to-market docs.</span><span class="lang-zh">Flick v1 是一个「反过度思考决策仪式」的产品原型：一个带 AI 层的高端 EDC 指尖陀螺。仓库包含 Vite + Vue 写的落地页和本地的 Do / Delay / Skip 决策仪式，以及大量产品、品牌和上市文档。</span></p>
+  <p class="links"><a href="https://github.com/Shaojie66/flick"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  <p class="techline">Vue · TypeScript · Vite · Vitest</p>
+</li>
+<li class="more-item" id="p-poplex-ios">
+  <h4><a href="https://github.com/Shaojie66/poplex-ios">poplex-ios</a></h4>
+  <p class="summary"><span class="lang-en">PopLex is a SwiftUI app for iOS and macOS: a multilingual dictionary with AI-powered word lookup, a saved-word notebook, flashcard study and exam/mistake-review screens. It uses the MiniMax API for definitions and image generation.</span><span class="lang-zh">PopLex 是一款 SwiftUI 的 iOS/macOS 应用：多语言词典，支持 AI 查词、生词本、闪卡学习和测验/错题复习。释义和配图生成使用 MiniMax API。</span></p>
+  <p class="links"><a href="https://github.com/Shaojie66/poplex-ios"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  <p class="techline">Swift · SwiftUI · MiniMax API · AVSpeechSynthesizer · Keychain</p>
+</li></ul>
+</section>
+<section class="group" data-category="Tools &amp; Automation" aria-labelledby="more-group-tools-automation">
+  <h3 class="group-title" id="more-group-tools-automation">
+    <span class="lang-en">Tools and automation</span><span class="lang-zh">工具与自动化</span>
+    <span class="count">4<span class="visually-hidden lang-en"> projects</span><span class="visually-hidden lang-zh"> 个</span></span>
+  </h3>
+  <ul class="more-list"><li class="more-item" id="p-airdisplay">
+  <h4><a href="https://github.com/Shaojie66/AirDisplay">AirDisplay</a></h4>
+  <p class="summary"><span class="lang-en">Turns a second Mac into a wired extended display for a main Mac over a Thunderbolt bridge, while keeping iPad Sidecar connected.</span><span class="lang-zh">把另一台 Mac 通过雷雳网桥变成主力 Mac 的有线扩展屏，同时保留 iPad 随航。</span></p><p class="note note--quiet"><span class="lang-en">Experimental. It uses the private CGVirtualDisplay API and has to be built and signed locally. Transport is unencrypted TCP, for a trusted direct connection.</span><span class="lang-zh">实验性项目。使用未公开的 CGVirtualDisplay API，需要在本地自行构建和签名。传输是未加密的 TCP，只适合可信的直连。</span></p>
+  <p class="links"><a href="https://github.com/Shaojie66/AirDisplay"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  <p class="techline">Swift · Objective-C · macOS · CGVirtualDisplay (private API) · Thunderbolt Bridge</p>
+</li>
+<li class="more-item" id="p-fragment-vocab">
+  <h4><a href="https://github.com/Shaojie66/fragment-vocab">fragment-vocab</a></h4>
+  <p class="summary"><span class="lang-en">Fragment Vocab is a macOS menu-bar app that pops up word cards when the system has been idle, so you can learn English in spare moments without interrupting your work. It schedules reviews with the FSRS spaced-repetition algorithm and comes with the IELTS Core 3000 wordbook.</span><span class="lang-zh">Fragment Vocab 是一款 macOS 菜单栏应用，会在系统空闲时自动弹出单词卡片，利用碎片时间背英语、不打断工作。它用 FSRS 间隔重复算法安排复习，内置 IELTS 核心 3000 词词库。</span></p><p class="note note--quiet"><span class="lang-en">macOS only, for now.</span><span class="lang-zh">目前仅支持 macOS。</span></p>
+  <p class="links"><a href="https://github.com/Shaojie66/fragment-vocab"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  <p class="techline">Tauri · Rust · TypeScript · Vite · SQLite · FSRS</p>
+</li>
+<li class="more-item" id="p-auto-redbook-content">
+  <h4><a href="https://github.com/Shaojie66/auto-redbook-content">auto-redbook-content</a></h4>
+  <p class="summary"><span class="lang-en">Automation pipeline that scrapes trending Xiaohongshu notes by keyword, rewrites them with a local AI, and stores the results in a Feishu Bitable.</span><span class="lang-zh">自动化内容流程：按关键词抓取小红书热门笔记，用本地 AI 改写，再写入飞书多维表格。</span></p>
+  <p class="links"><a href="https://github.com/Shaojie66/auto-redbook-content"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  <p class="techline">Node.js · TypeScript · JavaScript · xiaohongshu MCP · OpenClaw (local AI) · Feishu Bitable API · cron</p>
+</li>
+<li class="more-item" id="p-vlog-tools">
+  <h4><a href="https://github.com/Shaojie66/vlog-tools">vlog-tools</a></h4>
+  <p class="summary"><span class="lang-en">Small standalone Python command-line tools from a travel-vlog editing pipeline: rolling-shutter deflicker, crop stabilization, narration cleanup and line cutting, beat tables, and animated cut-out paper puppets.</span><span class="lang-zh">剪旅行 vlog 时攒下的一组可单独运行的 Python 命令行小工具：卷帘快门频闪去除、裁切式防抖、旁白降噪与分句切割、节拍表，以及剪纸风关节木偶动画。</span></p>
+  <p class="links"><a href="https://github.com/Shaojie66/vlog-tools"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  <p class="techline">Python · FFmpeg · NumPy · SciPy · OpenCV · DeepFilterNet · PyTorch · librosa · Pillow</p>
+</li></ul>
+</section>
+<section class="group" data-category="Other" aria-labelledby="more-group-other">
+  <h3 class="group-title" id="more-group-other">
+    <span class="lang-en">Other</span><span class="lang-zh">其他</span>
+    <span class="count">3<span class="visually-hidden lang-en"> projects</span><span class="visually-hidden lang-zh"> 个</span></span>
+  </h3>
+  <ul class="more-list"><li class="more-item" id="p-roll-roll-roll-game">
+  <h4><a href="https://github.com/Shaojie66/roll-roll-roll-game">roll-roll-roll-game</a></h4>
+  <p class="summary"><span class="lang-en">玩具星港：滚滚滚 (Toy Star Harbor: Roll Roll) is a 3D grid puzzle game set in a toy warehouse in space. Pushing a Rolling Utility Box one cell changes which face is on top, so the same box can open doors, defeat enemies or press buttons depending on how it is routed.</span><span class="lang-zh">「玩具星港：滚滚滚」是一款 3D 格子推箱解谜游戏，场景是漂浮在太空中的玩具仓库。把滚动工具箱推一格，它朝上的面会随之改变，所以同一个箱子可以开门、击败敌人或按下按钮，关键在于怎么规划路线。</span></p><p class="note note--quiet"><span class="lang-en">In progress. The README describes the current state as a Sprint 3 vertical slice, with the core mechanics and terrain in place.</span><span class="lang-zh">仍在进行中。README 把当前状态写成 Sprint 3 的垂直切片，核心机制和地形已经做了。</span></p>
+  <p class="links"><a href="https://github.com/Shaojie66/roll-roll-roll-game"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  <p class="techline">Godot 4.6 · GDScript · GDShader</p>
+</li>
+<li class="more-item" id="p-spektralab-ai">
+  <h4><a href="https://github.com/Shaojie66/spektralab-ai">spektralab-ai</a></h4>
+  <p class="note note--quiet"><span class="lang-en">AI features contributed to an unofficial fork of SpektraLab.</span><span class="lang-zh">在 SpektraLab 的非官方 fork 上贡献的 AI 功能。</span></p><p class="summary"><span class="lang-en">Unofficial fork of SpektraLab, a macOS film and print simulator, adding AI assistance: a vision model (local Ollama or Claude) picks film stocks, suggests crops and refines print settings. Also adds on-device skin smoothing.</span><span class="lang-zh">macOS 胶片与冲印模拟器 SpektraLab 的非官方 fork，加入 AI 辅助：视觉模型（本地 Ollama 或 Claude）挑选胶片、推荐裁剪并微调冲印参数。另有在设备上运行的皮肤平滑。</span></p>
+  <p class="links"><a href="https://github.com/Shaojie66/spektralab-ai"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  <p class="techline">Swift · SwiftUI · C++20 · Metal · Ollama · Claude API · Vision models</p>
+</li>
+<li class="more-item" id="p-xianxiaplatformer">
+  <h4><a href="https://github.com/Shaojie66/XianxiaPlatformer">XianxiaPlatformer</a></h4>
+  <p class="summary"><span class="lang-en">修仙纪 (Xianxia Chronicle), a Chinese cultivation-themed 2D platformer built with Godot 4.6, with a five-element plus Yin/Yang combat system, medicine items, realm-unlocked summons, and scenes for 10 cultivation-realm levels and 6 bosses.</span><span class="lang-zh">「修仙纪」：基于 Godot 4.6 的中式修仙题材 2D 平台游戏，包含五行加阴阳的战斗系统、丹药道具、按境界解锁的召唤兽，并有 10 个修炼境界关卡场景和 6 个 Boss 场景。</span></p><p class="note note--quiet"><span class="lang-en">Work in progress; the repository has no README. A development progress note from April 2026 listed 1 of 10 levels and 1 of 9 summons as complete.</span><span class="lang-zh">仍在进行中，仓库没有 README。2026 年 4 月的开发进度记录里，10 关完成了 1 关，9 种召唤完成了 1 种。</span></p>
+  <p class="links"><a href="https://github.com/Shaojie66/XianxiaPlatformer"><span class="lang-en">Repository</span><span class="lang-zh">仓库</span></a></p>
+  <p class="techline">Godot 4.6 · GDScript · GUT (unit tests)</p>
+</li></ul>
+</section>
+    </section>
+
+    <section class="section wrap" id="research">
+      <h2>
+        <span class="lang-en">Research interests</span>
+        <span class="lang-zh">研究方向</span>
+      </h2>
+      <div class="prose">
+        <p>
+          <span class="lang-en">Large language models and multi-agent systems. The public projects closest to that are:</span>
+          <span class="lang-zh">大语言模型和多智能体系统。与此最接近的公开项目是：</span>
+        </p>
+      </div>
+      <ul class="interest-list">
+        <li>
+          <a href="#p-llm-alpha-eval">llm-alpha-eval</a>
+          <span class="lang-en">— a falsification benchmark for trading hypotheses written by language models.</span>
+          <span class="lang-zh">— 检验语言模型所写交易假设的证伪基准。</span>
+        </li>
+        <li>
+          <a href="#p-robohome">Robohome</a>
+          <span class="lang-en">— software for household robots, tested in simulation: one sentence becomes a sequence of skill calls, checked at each step. No real robot yet.</span>
+          <span class="lang-zh">— 家用机器人软件，在仿真中测试：一句话变成一串逐步校验的技能调用。还没有真机。</span>
+        </li>
+        <li>
+          <a href="#p-lit-review-coach">lit-review-coach</a>
+          <span class="lang-en">— citation snowballing for a literature review. The researcher writes the notes.</span>
+          <span class="lang-zh">— 通过引文滚雪球为文献综述筛选文献。笔记由研究者自己写。</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section wrap" id="contact">
+      <h2>
+        <span class="lang-en">Contact</span>
+        <span class="lang-zh">联系</span>
+      </h2>
+      <ul class="contact-list">
+        <li>
+          <span class="label"><span class="lang-en">GitHub</span><span class="lang-zh">GitHub</span></span>
+          <a href="https://github.com/Shaojie66">github.com/Shaojie66</a>
+        </li>
+        <li>
+          <span class="label">X</span>
+          <a href="https://x.com/shaojiechen10">@shaojiechen10</a>
+        </li>
+        
+      </ul>
+      <p class="fine"><span class="lang-en">For enquiries, use GitHub or X.</span><span class="lang-zh">如需联系，可通过 GitHub 或 X。</span></p>
+    </section>
+  </main>
+
+  <div class="footer-snowground" aria-hidden="true">
+    <svg viewBox="0 0 1440 130" preserveAspectRatio="none" focusable="false">
+      <defs>
+        <linearGradient id="footer-snow-far" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--snow-far-top)"/>
+          <stop offset="92%" stop-color="transparent"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </linearGradient>
+        <linearGradient id="footer-snow-near" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--snow-near-top)"/>
+          <stop offset="46%" stop-color="var(--snow-near-mid)"/>
+          <stop offset="92%" stop-color="var(--snow-footer-bot)"/>
+          <stop offset="100%" stop-color="var(--snow-footer-bot)"/>
+        </linearGradient>
+        <filter id="footer-soft" x="-2%" y="-20%" width="104%" height="140%" color-interpolation-filters="sRGB">
+          <feGaussianBlur stdDeviation="2"/>
+        </filter>
+      </defs>
+      <path d="M-20 58 C280 22, 620 82, 960 38 C1180 14, 1340 52, 1460 36 L1460 130 L-20 130 Z" fill="url(#footer-snow-far)"/>
+      <path d="M-20 78 C240 50, 520 96, 860 62 C1120 36, 1290 76, 1460 54 L1460 130 L-20 130 Z" fill="url(#footer-snow-near)"/>
+      <path d="M-10 78 C240 50, 520 96, 860 62 C1120 36, 1290 76, 1450 54 L1450 66 C1290 88, 1120 48, 860 76 C520 110, 240 64, -10 92 Z" fill="var(--snow-crest)" opacity="0.58" filter="url(#footer-soft)"/>
+    </svg>
+  </div>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        <span class="lang-en">Project descriptions are based on each repository's README.</span>
+        <span class="lang-zh">项目介绍依据各仓库的 README 整理。</span>
+      </p>
+      <p><span class="lang-en">Newsreader, Source Sans 3 and IBM Plex Mono are used under the SIL Open Font License.</span><span class="lang-zh">Newsreader、Source Sans 3 与 IBM Plex Mono 采用 SIL Open Font License。</span></p>
+    </div>
+  </footer>
+  <p id="status" class="visually-hidden" aria-live="polite"></p>
+  <noscript>
+    <p class="fine wrap"><span class="lang-en">The language and theme controls need JavaScript.</span><span class="lang-zh">语言和主题按钮需要 JavaScript。</span></p>
+  </noscript>
+  <script src="main.js" defer></script>
+  <script src="motion.js" defer></script>
+</body>
+</html>
